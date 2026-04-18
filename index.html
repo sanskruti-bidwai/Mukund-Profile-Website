@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Mukund Pathak & Co.</title>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        margin: 0;
+        background: #f9fbff;
+      }
+
+      .container {
+        width: 900px;
+        margin: auto;
+        background: #ffffff;
+        border-radius: 10px;
+        overflow: hidden;
+      }
+
+      .header {
+        background: #dbeafe;
+        color: #1a3c6e;
+        text-align: center;
+        padding: 15px;
+      }
+
+      .content {
+        padding: 20px;
+      }
+
+      .profile {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 20px;
+      }
+
+      .profile-left {
+        display: flex;
+        align-items: center;
+      }
+
+      .profile img {
+        width: 140px;
+        height: 140px;
+        border-radius: 10px;
+        margin-right: 20px;
+        border: 3px solid #1a3c6e;
+      }
+
+      .guruji img {
+        width: 140px;
+        height: 140px;
+        border-radius: 10px;
+        border: 3px solid #1a3c6e;
+      }
+
+      h2 {
+        border-bottom: 2px solid #ddd;
+        padding-bottom: 5px;
+        color: #1a3c6e;
+      }
+
+      .services {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 15px;
+        margin-top: 20px;
+      }
+
+      .card {
+        border: 1px solid #ddd;
+        border-radius: 10px;
+        overflow: hidden;
+        background: #f8fafc;
+      }
+
+      .card img {
+        width: 100%;
+        height: auto;
+        max-height: 150px;
+        object-fit: contain;
+        display: block;
+        background: #ffffff;
+        cursor: pointer;
+      }
+
+      .multi-img {
+        display: flex;
+        justify-content: center;
+      }
+
+      .multi-img img {
+        width: 100%;
+        height: auto;
+        max-height: 150px;
+        object-fit: contain;
+        display: block;
+        background: #ffffff;
+      }
+
+      .card p {
+        text-align: center;
+        padding: 10px;
+        font-weight: bold;
+      }
+
+      .details-box {
+        margin-top: 20px;
+        padding: 15px;
+        border: 2px solid #1a3c6e;
+        border-radius: 10px;
+        display: none;
+        background: #eef3fb;
+      }
+
+      .contact {
+        margin-top: 20px;
+        padding: 15px;
+        background: #f1f5f9;
+        border-left: 5px solid #1a3c6e;
+      }
+
+      .footer {
+        background: #dbeafe;
+        color: #1a3c6e;
+        text-align: center;
+        padding: 10px;
+      }
+
+      button {
+        margin: 20px auto;
+        display: block;
+        padding: 12px 25px;
+        background: #1a3c6e;
+        color: white;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+      }
+
+      /* ✅ RESPONSIVE ADDED ONLY */
+      @media (max-width: 768px) {
+        .container {
+          width: 95%;
+        }
+
+        .profile {
+          flex-direction: column;
+          align-items: center;
+          text-align: center;
+        }
+
+        .profile-left {
+          flex-direction: column;
+        }
+
+        .profile img {
+          margin-right: 0;
+          margin-bottom: 10px;
+        }
+
+        .guruji {
+          margin-top: 10px;
+        }
+
+        .services {
+          grid-template-columns: 1fr;
+        }
+
+        button {
+          width: 80%;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="container" id="pdfContent">
+      <div class="header">
+        <h1>Mukund Pathak & Co.</h1>
+        <p>Multi Services Consultancy</p>
+      </div>
+
+      <div class="content">
+        <div class="profile">
+          <div class="profile-left">
+            <img src="profile.jpg" />
+            <div>
+              <h2>Founder & CEO</h2>
+              <p>Mukund Pathak</p>
+            </div>
+          </div>
+
+          <div class="guruji">
+            <img src="guruji.jpg" />
+          </div>
+        </div>
+
+        <h2>Services Offered</h2>
+
+        <div class="services">
+          <div class="card">
+            <img src="realestate.jpg" onclick="showInfo('realestate')" />
+            <p>Real Estate</p>
+          </div>
+
+          <div class="card">
+            <img src="travel.jpg" onclick="showInfo('travel')" />
+            <p>Tours & Travel</p>
+          </div>
+
+          <div class="card">
+            <div class="multi-img">
+              <img src="puja1.jpg" onclick="showInfo('puja')" />
+            </div>
+            <p>Puja Services</p>
+          </div>
+
+          <div class="card">
+            <img src="astrology.jpg" onclick="showInfo('astrology')" />
+            <p>Kundali & Astro Solutions</p>
+          </div>
+
+          <div class="card">
+            <img src="finance.jpg" onclick="showInfo('finance')" />
+            <p>Financial Services</p>
+          </div>
+        </div>
+
+        <div id="detailsBox" class="details-box">
+          <h3 id="serviceTitle"></h3>
+          <div id="serviceContent"></div>
+        </div>
+
+        <div class="contact">
+          <h3>Contact Information</h3>
+          <p>Dubai: +971-50-3721184</p>
+          <p>India: +91-9850550984</p>
+          <p>Email: pmukund2001@gmail.com</p>
+        </div>
+      </div>
+
+      <div class="footer">© 2026 Mukund Pathak & Co.</div>
+    </div>
+
+    <button onclick="generatePDF()">Download PDF</button>
+
+    <script>
+      function generatePDF() {
+        var element = document.getElementById("pdfContent");
+
+        var opt = {
+          margin: 0,
+          filename: "Mukund_Profile.pdf",
+          image: { type: "jpeg", quality: 1 },
+          html2canvas: {
+            scale: 2,
+            useCORS: true,
+          },
+          jsPDF: {
+            unit: "mm",
+            format: "a4",
+            orientation: "portrait",
+          },
+        };
+
+        html2pdf().set(opt).from(element).save();
+      }
+
+      // 🔴 YOUR ORIGINAL CONTENT FUNCTION (UNCHANGED)
+      function showInfo(service) {
+        let title = "";
+        let content = "";
+
+        if (service === "realestate") {
+          title = "Real Estate - Sera Gardens Dubai";
+          content = `
+          <h4>Sera Gardens | Production City Dubai</h4>
+
+          <ul>
+            <li>Handover: Q4 2027</li>
+            <li>Building: G + P + 8 + R</li>
+            <li>67 Studio Apartments</li>
+            <li>130 1BHK Units (90 with Maid Room)</li>
+            <li>45 2BHK Units (All with Maid Room)</li>
+            <li>3BHK & 4BHK Duplex Units</li>
+          </ul>
+
+          <h4>Amenities:</h4>
+          <ul>
+            <li>BBQ Area</li>
+            <li>Gym & Swimming Pool</li>
+            <li>Kids Play Area</li>
+            <li>Gaming Room</li>
+            <li>Garden Lounge</li>
+            <li>Outdoor Cinema</li>
+            <li>Yoga Area</li>
+          </ul>
+
+          <p>
+          Premium residential project located in Dubai Production City offering modern lifestyle,
+          high-end amenities and excellent investment opportunity.
+          </p>
+          `;
+        }
+
+        if (service === "travel") {
+          title = "Tours & Travel";
+          content = `
+          <ul>
+            <li>Domestic & International Tour Packages</li>
+            <li>Flight & Hotel Booking</li>
+            <li>Visa Assistance</li>
+          </ul>
+          <p>We provide complete travel planning for comfortable and hassle-free journeys.
+           complete Tour of Dubai with Visit Visa /Accommodation/ site seeing etc...
+           Customised tours as per Traveller requirements.</p>
+          `;
+        }
+
+        if (service === "puja") {
+          title = "Puja Services";
+          content = `
+          <ul>
+            <li>Satyanarayan Puja</li>
+            <li>Vastu Shanti</li>
+            <li>Marriage Puja</li>
+            <li>All Religious Rituals</li>
+          </ul>
+          <p>All puja services performed with proper rituals and traditions.</p>
+          `;
+        }
+
+        if (service === "astrology") {
+          title = "Kundali & Astrology";
+          content = `
+          <img src="astrol.jpg" style="width:100%; margin-bottom:10px;">
+          <img src="vastu.jpg" style="width:100%; margin-bottom:10px;">
+
+          <ul>
+            <li>Kundali Preparation</li>
+            <li>Horoscope Matching</li>
+            <li>Astrology Consultation</li>
+            <li>Vastu Solutions</li>
+          </ul>
+
+          <p>Guidance for career, marriage, finance and health using astrology.</p>
+          `;
+        }
+
+        if (service === "finance") {
+          title = "Financial Services";
+          content = `
+          <ul>
+            <li>Investment Planning</li>
+            <li>Insurance Services</li>
+            <li>Wealth Management</li>
+          </ul>
+          <p>Helping you build a secure financial future.</p>
+          `;
+        }
+
+        document.getElementById("serviceTitle").innerHTML = title;
+        document.getElementById("serviceContent").innerHTML = content;
+        document.getElementById("detailsBox").style.display = "block";
+      }
+    </script>
+  </body>
+</html>
